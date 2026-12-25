@@ -10,3 +10,7 @@
    status akhir dikomentari di issue.
 
 Sampai dispatcher aktif, render dijalankan lewat Render MW dari chat.
+
+## PWA
+
+Studio ini PWA: buka dari Android (Chrome), menu ⋮ → "Tambahkan ke layar utama" / "Instal aplikasi". Sesudah terpasang tampil layar penuh seperti aplikasi dan shell-nya bisa dibuka offline; membuat issue render tetap butuh internet dan login GitHub.

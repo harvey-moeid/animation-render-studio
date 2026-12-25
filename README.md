@@ -18,3 +18,7 @@ Source engine, karakter, aset, dan token TIDAK ada di sini — semuanya di repo 
 
 ## Aktifkan GitHub Pages (pemilik repo, sekali saja)
 Settings → Pages → Build and deployment: Deploy from a branch → `main` / `/ (root)` → Save.
+
+## PWA
+
+Studio ini PWA: buka dari Android (Chrome), menu ⋮ → "Tambahkan ke layar utama" / "Instal aplikasi". Sesudah terpasang tampil layar penuh seperti aplikasi dan shell-nya bisa dibuka offline; membuat issue render tetap butuh internet dan login GitHub.

@@ -1,0 +1,16 @@
+{
+  "name": "Animation Render Studio",
+  "short_name": "Render Studio",
+  "description": "Pilih episode dan parameter, lalu buat issue render. Hanya akun terdaftar yang diproses.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10131a",
+  "theme_color": "#10131a",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
