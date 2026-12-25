@@ -16,8 +16,9 @@ Source engine, karakter, aset, dan token TIDAK ada di sini — semuanya di repo 
   file workflow harus ditambahkan pemilik repo sendiri. Sampai itu ada, render berjalan lewat Render MW.
 - Hasil MP4 dipublikasikan di repo publik `animation-render`.
 
-## Aktifkan GitHub Pages (pemilik repo, sekali saja)
-Settings → Pages → Build and deployment: Deploy from a branch → `main` / `/ (root)` → Save.
+## GitHub Pages
+Deploy dijalankan oleh `.github/workflows/pages.yml` setiap ada push ke `main`, atau manual dari tab Actions.
+Pengaturan sekali saja (pemilik repo): Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
 ## PWA
 
