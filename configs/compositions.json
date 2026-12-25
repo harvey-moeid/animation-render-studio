@@ -1,0 +1,32 @@
+{
+  "compositions": [
+    {
+      "id": "Phase0",
+      "label": "Phase0 — uji 5 detik",
+      "description": "Karakter Byga jalan masuk lalu melambai, environment rumah."
+    },
+    {
+      "id": "Phase1",
+      "label": "Phase1 — Ayah Bacakan Buku",
+      "description": "Scene penuh keluarga Byga, set ruang keluarga malam."
+    },
+    {
+      "id": "DesaPreview",
+      "label": "DesaPreview — lingkungan desa",
+      "description": "Pratinjau lingkungan desa siang dengan masjid."
+    }
+  ],
+  "qualities": [
+    "draft",
+    "standard",
+    "high"
+  ],
+  "fps": [
+    24,
+    30
+  ],
+  "defaults": {
+    "quality": "standard",
+    "fps": 30
+  }
+}

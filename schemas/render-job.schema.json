@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RenderJob",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "composition",
+    "quality",
+    "fps"
+  ],
+  "properties": {
+    "composition": {
+      "type": "string",
+      "enum": [
+        "Phase0",
+        "Phase1",
+        "DesaPreview"
+      ]
+    },
+    "quality": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "standard",
+        "high"
+      ]
+    },
+    "fps": {
+      "type": "integer",
+      "enum": [
+        24,
+        30
+      ]
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 120
+    }
+  }
+}

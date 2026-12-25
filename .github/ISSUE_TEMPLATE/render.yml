@@ -1,0 +1,33 @@
+name: Render episode
+description: Minta render komposisi Animation Universe (hanya akun allowlist)
+title: "Render "
+labels: ["render"]
+body:
+  - type: dropdown
+    id: composition
+    attributes:
+      label: Komposisi
+      options: [Phase0, Phase1, DesaPreview]
+    validations: {required: true}
+  - type: dropdown
+    id: quality
+    attributes:
+      label: Kualitas
+      options: [draft, standard, high]
+      default: 1
+    validations: {required: true}
+  - type: dropdown
+    id: fps
+    attributes:
+      label: FPS
+      options: ["24", "30"]
+      default: 1
+    validations: {required: true}
+  - type: input
+    id: note
+    attributes:
+      label: Catatan (opsional)
+      placeholder: mis. episode 1
+  - type: markdown
+    attributes:
+      value: Issue dari akun di luar allowlist tidak diproses. Jangan tempel token atau kode apa pun di sini.

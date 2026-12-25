@@ -1,0 +1,6 @@
+{
+  "allowlist": [
+    "harvey-moeid"
+  ],
+  "note": "Hanya akun ini yang issue rendernya diproses dispatcher. Ubah hanya lewat commit pemilik."
+}
