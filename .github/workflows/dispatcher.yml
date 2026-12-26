@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 5
     env:
       GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,7 +26,6 @@ jobs:
         env:
           AUTHOR: ${{ github.event.issue.user.login }}
           BODY: ${{ github.event.issue.body }}
-          ISSUE: ${{ github.event.issue.number }}
         run: |
           node -e '
           const fs=require("fs");
@@ -41,25 +41,34 @@ jobs:
         if: steps.v.outputs.ok != 'true'
         env: {GH_TOKEN: '${{ github.token }}', ERRORS: '${{ steps.v.outputs.errors }}'}
         run: |
-          gh label create rejected --force
-          gh issue comment ${{ github.event.issue.number }} --body "REJECTED: $ERRORS"
-          gh issue edit ${{ github.event.issue.number }} --add-label rejected
-          gh issue close ${{ github.event.issue.number }}
+          gh label create rejected --force || true
+          gh issue comment "$ISSUE" --body "REJECTED: $ERRORS"
+          gh issue edit "$ISSUE" --add-label rejected || echo "::warning::label rejected gagal dipasang"
+          gh issue close "$ISSUE"
+      - name: Tandai label queued (sebelum dispatch, agar tidak balapan dengan worker)
+        if: steps.v.outputs.ok == 'true'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          for L in queued rendering completed failed rejected; do
+            gh label create "$L" >/dev/null 2>&1 || true
+          done
+          gh issue edit "$ISSUE" --add-label queued || echo "::warning::label queued gagal dipasang"
       - name: Dispatch ke repo privat
-        id: d
         if: steps.v.outputs.ok == 'true'
         env: {GH_TOKEN: '${{ secrets.DISPATCH_TOKEN }}', PAYLOAD: '${{ steps.v.outputs.payload }}'}
         run: |
           echo "{\"event_type\":\"render-job\",\"client_payload\":$PAYLOAD}" | gh api repos/harvey-moeid/animation-universe/dispatches --input -
-      - name: Tandai QUEUED
-        if: steps.d.outcome == 'success'
+      - name: Komentar QUEUED
+        if: steps.v.outputs.ok == 'true'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          gh issue comment ${{ github.event.issue.number }} --body "QUEUED: job diterima, render berjalan di repo privat. Status akhir + tautan MP4 menyusul di issue ini."
-          gh label create queued --force
-          gh issue edit ${{ github.event.issue.number }} --add-label queued
-      - name: Status FAILED bila dispatch gagal
-        if: failure() && steps.d.outcome == 'failure'
+          gh issue comment "$ISSUE" --body "QUEUED: job diterima, render berjalan di repo privat. Status akhir + tautan MP4 menyusul di issue ini." || echo "::warning::komentar QUEUED gagal"
+      - name: Status FAILED bila dispatcher gagal (label failed + tutup)
+        if: failure() && steps.v.outputs.ok != 'false'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          gh issue comment ${{ github.event.issue.number }} --body "FAILED: dispatch gagal, cek DISPATCH_TOKEN dan log Actions."
+          gh label create failed >/dev/null 2>&1 || true
+          gh issue comment "$ISSUE" --body "FAILED: dispatcher gagal memicu render, cek DISPATCH_TOKEN dan log Actions. Tidak ada render berjalan." || echo "::warning::komentar gagal"
+          gh issue edit "$ISSUE" --add-label failed || echo "::warning::label failed gagal dipasang"
+          gh issue edit "$ISSUE" --remove-label queued || true
+          gh issue close "$ISSUE"
