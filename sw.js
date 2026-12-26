@@ -1,4 +1,4 @@
-const CACHE = "render-studio-v1";
+const CACHE = "render-studio-v2";
 const SHELL = ["./", "index.html", "assets/style.css", "assets/app.js",
   "configs/compositions.json", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-maskable.svg"];

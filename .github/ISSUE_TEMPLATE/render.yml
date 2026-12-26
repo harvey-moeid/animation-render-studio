@@ -20,8 +20,8 @@ body:
     id: fps
     attributes:
       label: FPS
-      options: ["24", "30"]
-      default: 1
+      options: ["30"]
+      default: 0
     validations: {required: true}
   - type: input
     id: note

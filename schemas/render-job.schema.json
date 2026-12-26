@@ -29,13 +29,25 @@
     "fps": {
       "type": "integer",
       "enum": [
-        24,
         30
       ]
     },
     "note": {
       "type": "string",
-      "maxLength": 120
+      "maxLength": 120,
+      "pattern": "^[^`$;|&<>\\\\\\n\\r]*$"
+    },
+    "jobId": {
+      "type": "string",
+      "pattern": "^(job|manual)-[0-9]+$"
+    },
+    "issueNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "author": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]{1,39}$"
     }
   }
 }

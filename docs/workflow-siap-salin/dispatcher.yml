@@ -1,3 +1,7 @@
+# FINAL 2026-12-26 — salin ke .github/workflows/dispatcher.yml (hanya pemilik repo;
+# konektor Muse tidak punya izin workflow). Perubahan dari versi awal:
+# label queued dibersihkan dari label akhir lama, kegagalan dispatch menandai
+# issue failed + ditutup, label dipastikan ada sebelum dipakai.
 name: dispatcher
 on:
   issues:
@@ -32,19 +36,34 @@ jobs:
           const job={...parseIssueForm(process.env.BODY),author:process.env.AUTHOR,issueNumber:Number(process.env.ISSUE),jobId:jobIdFor(process.env.ISSUE)};
           const r=validateJob(job);
           if(!allow.includes(process.env.AUTHOR)) r.errors.push("author di luar allowlist"),r.ok=false;
-          fs.appendFileSync(process.env.GITHUB_OUTPUT,"ok="+r.ok+"\nerrors="+r.errors.join("; ")+"\npayload="+JSON.stringify(job)+"\n");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,"ok="+r.ok+"\nerrors="+r.errors.join("; ")+"\npayload="+JSON.stringify(job)+"\njobId="+job.jobId+"\ncomposition="+job.composition+"\n");
           })();'
-      - name: Tolak tidak valid
+      - name: Tolak tidak valid (label rejected + tutup)
         if: steps.v.outputs.ok != 'true'
-        env: {GH_TOKEN: '${{ github.token }}', ERRORS: '${{ steps.v.outputs.errors }}'}
+        env: {GH_TOKEN: '${{ github.token }}', ERRORS: '${{ steps.v.outputs.errors }}', ISSUE: '${{ github.event.issue.number }}'}
         run: |
-          gh issue comment ${{ github.event.issue.number }} --body "REJECTED: $ERRORS"
-          gh issue edit ${{ github.event.issue.number }} --add-label rejected
-          gh issue close ${{ github.event.issue.number }}
+          gh label create rejected --force || true
+          gh issue comment "$ISSUE" --body "REJECTED: $ERRORS"
+          gh issue edit "$ISSUE" --add-label rejected --remove-label queued,rendering,completed,failed || echo "::warning::label rejected gagal dipasang"
+          gh issue close "$ISSUE"
       - name: Dispatch ke repo privat + tandai QUEUED
         if: steps.v.outputs.ok == 'true'
-        env: {GH_TOKEN: '${{ secrets.DISPATCH_TOKEN }}', PAYLOAD: '${{ steps.v.outputs.payload }}'}
+        env:
+          GH_TOKEN: '${{ secrets.DISPATCH_TOKEN }}'
+          PAYLOAD: '${{ steps.v.outputs.payload }}'
+          JOB_ID: '${{ steps.v.outputs.jobId }}'
+          COMPOSITION: '${{ steps.v.outputs.composition }}'
+          ISSUE: '${{ github.event.issue.number }}'
         run: |
           echo "{\"event_type\":\"render-job\",\"client_payload\":$PAYLOAD}" | gh api repos/harvey-moeid/animation-universe/dispatches --input -
-          GH_TOKEN='${{ github.token }}' gh issue comment ${{ github.event.issue.number }} --body "QUEUED: job diterima, render berjalan di repo privat. Status akhir + tautan MP4 menyusul di issue ini."
-          GH_TOKEN='${{ github.token }}' gh issue edit ${{ github.event.issue.number }} --add-label queued
+          GH_TOKEN='${{ github.token }}' gh label create queued --force || true
+          GH_TOKEN='${{ github.token }}' gh issue edit "$ISSUE" --add-label queued --remove-label rejected,completed,failed,rendering || echo "::warning::label queued gagal dipasang"
+          GH_TOKEN='${{ github.token }}' gh issue comment "$ISSUE" --body "QUEUED: job $JOB_ID ($COMPOSITION) masuk antrean render."
+      - name: Dispatch gagal (label failed + tutup)
+        if: failure() && steps.v.outputs.ok == 'true'
+        env: {GH_TOKEN: '${{ github.token }}', ISSUE: '${{ github.event.issue.number }}', JOB_ID: '${{ steps.v.outputs.jobId }}'}
+        run: |
+          gh label create failed --force || true
+          gh issue comment "$ISSUE" --body "FAILED: dispatcher gagal memicu render job $JOB_ID, cek log Actions repo studio. Tidak ada render berjalan."
+          gh issue edit "$ISSUE" --add-label failed --remove-label queued,rendering,completed || echo "::warning::label failed gagal dipasang"
+          gh issue close "$ISSUE"

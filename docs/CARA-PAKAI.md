@@ -1,16 +1,10 @@
 # Cara pakai
 
-1. Pemilik mengaktifkan GitHub Pages sekali: Settings → Pages → Deploy from a branch → `main` / root.
-2. Buka halaman studio dari Android, pilih komposisi/kualitas/FPS, tekan "Buat Issue Render".
-3. Issue Form terbuka terisi; periksa lalu kirim.
-4. Dispatcher (Phase 2, workflow ditambah pemilik) memvalidasi author terhadap
-   `configs/allowlist.json` dan input terhadap `schemas/render-job.schema.json`,
-   lalu memicu render di repo privat `animation-universe`.
-5. MP4 hasil dipublikasikan sebagai Release di repo publik `animation-render`;
-   status akhir dikomentari di issue.
-
-Sampai dispatcher aktif, render dijalankan lewat Render MW dari chat.
+1. Buka halaman studio dari Android, pilih komposisi/kualitas (FPS tetap 30), tekan "Buat Issue Render".
+2. Issue Form terbuka terisi; periksa lalu kirim. Hanya akun di `configs/allowlist.json` yang diproses.
+3. Dispatcher memvalidasi input terhadap `schemas/render-job.schema.json`, memicu render di repo privat `animation-universe`, dan menandai issue QUEUED.
+4. Worker menandai RENDERING, lalu COMPLETED + tautan Release MP4 di `animation-render` atau FAILED; label akhir terpasang, label queued/rendering dihapus, issue ditutup otomatis (workflow final — lihat docs/PHASE2.md).
+5. Riwayat: tautan issue render + Release di halaman studio.
 
 ## PWA
-
-Studio ini PWA: buka dari Android (Chrome), menu ⋮ → "Tambahkan ke layar utama" / "Instal aplikasi". Sesudah terpasang tampil layar penuh seperti aplikasi dan shell-nya bisa dibuka offline; membuat issue render tetap butuh internet dan login GitHub.
+Studio ini PWA: buka dari Android (Chrome), menu ⋮ → "Tambahkan ke layar utama" / "Instal aplikasi". Shell bisa dibuka offline; membuat issue render tetap butuh internet dan login GitHub.
