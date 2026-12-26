@@ -7,7 +7,7 @@ body:
     id: composition
     attributes:
       label: Komposisi
-      options: [Phase0, Phase1, Phase1Wow, DesaPreview]
+      options: [Phase0, Phase1, DesaPreview]
     validations: {required: true}
   - type: dropdown
     id: quality
