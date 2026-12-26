@@ -1,5 +1,5 @@
 // Validasi job render Phase 2 — tanpa eksekusi kode dari input.
-export const COMPOSITIONS=["Phase0","Phase1","DesaPreview"];
+export const COMPOSITIONS=["Phase0","Phase1","Phase1Wow","DesaPreview"];
 export const QUALITIES=["draft","standard","high"];
 export const FPS=[24,30];
 export const STATES=["SUBMITTED","VALIDATING","REJECTED","QUEUED","RENDERING","COMPLETED","FAILED","CANCEL_REQUESTED","CANCELLED"];

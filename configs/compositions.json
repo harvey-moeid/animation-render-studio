@@ -11,6 +11,11 @@
       "description": "Scene penuh keluarga Byga, set ruang keluarga malam."
     },
     {
+      "id": "Phase1Wow",
+      "label": "Phase1Wow — Ayah Bacakan Buku (versi WOW)",
+      "description": "Versi WOW Phase 1 dengan set ruang keluarga malam yang ditingkatkan."
+    },
+    {
       "id": "DesaPreview",
       "label": "DesaPreview — lingkungan desa",
       "description": "Pratinjau lingkungan desa siang dengan masjid."
