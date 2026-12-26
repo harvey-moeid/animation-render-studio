@@ -43,7 +43,7 @@
     {
       "id": "EpisodeTerasWow",
       "label": "EpisodeTerasWow — teras rumah kuning (wow)",
-      "description": "Teras pagi/sore, jemuran, layang-layang."
+      "description": "Teras outdoor pagi/sore, langit, jemuran, layang-layang benang ke tangan."
     },
     {
       "id": "EpisodeKamarOrtuWow",
@@ -52,8 +52,13 @@
     },
     {
       "id": "EpisodeSekolahWow",
-      "label": "EpisodeSekolahWow — kelas + halaman SD (wow)",
-      "description": "Papan tulis, tas sekolah, tiang bendera."
+      "label": "EpisodeSekolahWow — kelas SD indoor (wow)",
+      "description": "Papan tulis, meja murid, dinding penuh, tas sekolah."
+    },
+    {
+      "id": "EpisodeHalamanSekolahWow",
+      "label": "EpisodeHalamanSekolahWow — halaman sekolah outdoor (wow)",
+      "description": "Langit biru dominan, lapangan, fasad sekolah, tiang bendera, pohon, pagar."
     },
     {
       "id": "EpisodeRumahNenekWow",

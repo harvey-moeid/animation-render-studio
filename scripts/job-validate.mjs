@@ -1,5 +1,5 @@
 // Validasi job render Phase 2 — tanpa eksekusi kode dari input.
-export const COMPOSITIONS=["Phase0","Phase1","Phase1Wow","DesaPreview","EpisodeRumahWow","EpisodeDesaWow","EpisodeKamarAnakWow","EpisodeDapurWow","EpisodeTerasWow","EpisodeKamarOrtuWow","EpisodeSekolahWow","EpisodeRumahNenekWow","EpisodeMobilPantaiWow","EpisodePantaiWow","EpisodeBalkonWow"];
+export const COMPOSITIONS=["Phase0","Phase1","Phase1Wow","DesaPreview","EpisodeRumahWow","EpisodeDesaWow","EpisodeKamarAnakWow","EpisodeDapurWow","EpisodeTerasWow","EpisodeKamarOrtuWow","EpisodeSekolahWow","EpisodeHalamanSekolahWow","EpisodeRumahNenekWow","EpisodeMobilPantaiWow","EpisodePantaiWow","EpisodeBalkonWow"];
 export const QUALITIES=["draft","standard","high"];
 export const FPS=[30]; // komposisi terdaftar 30fps; fps lain ditolak, bukan diam-diam diabaikan
 export const STATES=["SUBMITTED","VALIDATING","REJECTED","QUEUED","RENDERING","COMPLETED","FAILED","CANCEL_REQUESTED","CANCELLED"];
