@@ -1,0 +1,64 @@
+name: dispatcher
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+  contents: read
+concurrency:
+  group: dispatcher-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    # label 'render' dari issue form hanya menempel bila label sudah ada di repo, jadi body juga dicek
+    if: contains(github.event.issue.labels.*.name, 'render') || contains(github.event.issue.body, '### Komposisi')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Validasi allowlist + schema (input lewat env, bukan interpolasi shell)
+        id: v
+        env:
+          AUTHOR: ${{ github.event.issue.user.login }}
+          BODY: ${{ github.event.issue.body }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          node -e '
+          const fs=require("fs");
+          (async()=>{
+          const {validateJob,parseIssueForm,jobIdFor}=await import("./scripts/job-validate.mjs");
+          const allow=JSON.parse(fs.readFileSync("configs/allowlist.json")).allowlist;
+          const job={...parseIssueForm(process.env.BODY),author:process.env.AUTHOR,issueNumber:Number(process.env.ISSUE),jobId:jobIdFor(process.env.ISSUE)};
+          const r=validateJob(job);
+          if(!allow.includes(process.env.AUTHOR)) r.errors.push("author di luar allowlist"),r.ok=false;
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,"ok="+r.ok+"\nerrors="+r.errors.join("; ")+"\npayload="+JSON.stringify(job)+"\n");
+          })();'
+      - name: Tolak tidak valid
+        if: steps.v.outputs.ok != 'true'
+        env: {GH_TOKEN: '${{ github.token }}', ERRORS: '${{ steps.v.outputs.errors }}'}
+        run: |
+          gh label create rejected --force
+          gh issue comment ${{ github.event.issue.number }} --body "REJECTED: $ERRORS"
+          gh issue edit ${{ github.event.issue.number }} --add-label rejected
+          gh issue close ${{ github.event.issue.number }}
+      - name: Dispatch ke repo privat
+        id: d
+        if: steps.v.outputs.ok == 'true'
+        env: {GH_TOKEN: '${{ secrets.DISPATCH_TOKEN }}', PAYLOAD: '${{ steps.v.outputs.payload }}'}
+        run: |
+          echo "{\"event_type\":\"render-job\",\"client_payload\":$PAYLOAD}" | gh api repos/harvey-moeid/animation-universe/dispatches --input -
+      - name: Tandai QUEUED
+        if: steps.d.outcome == 'success'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "QUEUED: job diterima, render berjalan di repo privat. Status akhir + tautan MP4 menyusul di issue ini."
+          gh label create queued --force
+          gh issue edit ${{ github.event.issue.number }} --add-label queued
+      - name: Status FAILED bila dispatch gagal
+        if: failure() && steps.d.outcome == 'failure'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh issue comment ${{ github.event.issue.number }} --body "FAILED: dispatch gagal, cek DISPATCH_TOKEN dan log Actions."

@@ -6,9 +6,9 @@ Alur: Studio (publik) → Issue Form → Dispatcher (workflow studio) validasi a
 - Hanya author di `configs/allowlist.json` (harvey-moeid). Lainnya: label `rejected`, komentar alasan aman, issue ditutup, tidak ada dispatch.
 - Input issue tidak tepercaya: hanya enum composition/quality/fps + note maks 120 tanpa karakter shell. Tidak ada interpolasi input ke shell; nilai lewat env/payload JSON dan divalidasi `scripts/job-validate.mjs` di kedua repo.
 - Idempotency: jobId = `job-<nomor issue>`; edit issue tidak memicu render baru (dispatcher hanya `issues: opened`); label `queued/rendering/completed/failed` menandai state; worker concurrency 1.
-- Kuota: 1 job aktif (concurrency group render, cancel-in-progress false), timeout 45 menit.
+- Kuota: 1 job aktif (concurrency group render, cancel-in-progress false, queue max), timeout 45 menit.
 - Secret (Harvey buat sendiri di Settings → Secrets, JANGAN lewat chat):
-  - Repo studio: `DISPATCH_TOKEN` fine-grained PAT hanya repo animation-universe, izin Actions write + Contents read.
+  - Repo studio: `DISPATCH_TOKEN` fine-grained PAT hanya repo animation-universe, izin Contents write (wajib untuk repository_dispatch).
   - Repo universe: `PUBLISH_TOKEN` fine-grained PAT repo animation-render (Contents write, untuk Release) + animation-render-studio (Issues write, untuk komentar status).
 - Repo publik tidak berisi source/aset privat/token. Log tidak mencetak secret.
 
@@ -17,7 +17,7 @@ SUBMITTED → VALIDATING → REJECTED | QUEUED → RENDERING → COMPLETED | FAI
 
 ## Yang harus Harvey lakukan sekali
 1. Buat 2 secret di atas.
-2. Tambahkan 2 file workflow dari `docs/workflow-siap-salin/` (konektor Muse tidak punya izin workflow):
+2. Merge PR workflow di kedua repo:
    - studio: `.github/workflows/dispatcher.yml`
    - universe: `.github/workflows/render-worker.yml`
 3. Uji: buat issue render dari studio; cek komentar QUEUED lalu COMPLETED + tautan Release.
