@@ -2,6 +2,9 @@
 # konektor Muse tidak punya izin workflow). Perubahan dari versi awal:
 # label queued dibersihkan dari label akhir lama, kegagalan dispatch menandai
 # issue failed + ditutup, label dipastikan ada sebelum dipakai.
+# Catatan pin action: tetap @v4 — SHA resmi actions/checkout & actions/setup-node
+# tidak terverifikasi dari bukti lokal/terpercaya saat file ini dibuat, jadi tidak
+# dikarang. Pin ke SHA hanya setelah SHA diverifikasi dari rilis resmi GitHub.
 name: dispatcher
 on:
   issues:

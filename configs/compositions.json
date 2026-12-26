@@ -19,6 +19,16 @@
       "id": "DesaPreview",
       "label": "DesaPreview — lingkungan desa",
       "description": "Pratinjau lingkungan desa siang dengan masjid."
+    },
+    {
+      "id": "EpisodeRumahWow",
+      "label": "EpisodeRumahWow — episode rumah (wow)",
+      "description": "Komposisi generik episode di rumah, standar wow, untuk series berikutnya."
+    },
+    {
+      "id": "EpisodeDesaWow",
+      "label": "EpisodeDesaWow — episode desa (wow)",
+      "description": "Komposisi generik episode di desa, standar wow, untuk series berikutnya."
     }
   ],
   "qualities": [
@@ -30,7 +40,7 @@
     30
   ],
   "defaults": {
-    "quality": "standard",
+    "quality": "draft",
     "fps": 30
   },
   "version": 2,

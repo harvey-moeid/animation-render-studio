@@ -7,14 +7,14 @@ body:
     id: composition
     attributes:
       label: Komposisi
-      options: [Phase0, Phase1, Phase1Wow, DesaPreview]
+      options: [Phase0, Phase1, Phase1Wow, DesaPreview, EpisodeRumahWow, EpisodeDesaWow]
     validations: {required: true}
   - type: dropdown
     id: quality
     attributes:
       label: Kualitas
       options: [draft, standard, high]
-      default: 1
+      default: 0
     validations: {required: true}
   - type: dropdown
     id: fps
