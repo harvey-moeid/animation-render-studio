@@ -39,6 +39,41 @@
       "id": "EpisodeDapurWow",
       "label": "EpisodeDapurWow — episode dapur (wow)",
       "description": "Komposisi generik episode dapur pagi/sore, meja makan keluarga, standar wow."
+    },
+    {
+      "id": "EpisodeTerasWow",
+      "label": "EpisodeTerasWow — teras rumah kuning (wow)",
+      "description": "Teras pagi/sore, jemuran, layang-layang."
+    },
+    {
+      "id": "EpisodeKamarOrtuWow",
+      "label": "EpisodeKamarOrtuWow — kamar orang tua (wow)",
+      "description": "Kasur besar, lampu hangat, sajadah, mukena."
+    },
+    {
+      "id": "EpisodeSekolahWow",
+      "label": "EpisodeSekolahWow — kelas + halaman SD (wow)",
+      "description": "Papan tulis, tas sekolah, tiang bendera."
+    },
+    {
+      "id": "EpisodeRumahNenekWow",
+      "label": "EpisodeRumahNenekWow — rumah Nenek (wow)",
+      "description": "Ruang makan kayu, pohon mangga, pisang goreng."
+    },
+    {
+      "id": "EpisodeMobilPantaiWow",
+      "label": "EpisodeMobilPantaiWow — dalam mobil ke pantai (wow)",
+      "description": "Dashboard rendah, jalan menuju pantai."
+    },
+    {
+      "id": "EpisodePantaiWow",
+      "label": "EpisodePantaiWow — pantai sore (wow)",
+      "description": "Pasir, ombak, payung, menara jaga putih, kepiting."
+    },
+    {
+      "id": "EpisodeBalkonWow",
+      "label": "EpisodeBalkonWow — balkon malam berbintang (wow)",
+      "description": "Pagar rendah, laut ombak tersirat, senter."
     }
   ],
   "qualities": [

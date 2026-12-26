@@ -19,7 +19,14 @@
         "EpisodeRumahWow",
         "EpisodeDesaWow",
         "EpisodeKamarAnakWow",
-        "EpisodeDapurWow"
+        "EpisodeDapurWow",
+        "EpisodeTerasWow",
+        "EpisodeKamarOrtuWow",
+        "EpisodeSekolahWow",
+        "EpisodeRumahNenekWow",
+        "EpisodeMobilPantaiWow",
+        "EpisodePantaiWow",
+        "EpisodeBalkonWow"
       ]
     },
     "quality": {
