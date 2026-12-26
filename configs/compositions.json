@@ -29,6 +29,16 @@
       "id": "EpisodeDesaWow",
       "label": "EpisodeDesaWow — episode desa (wow)",
       "description": "Komposisi generik episode di desa, standar wow, untuk series berikutnya."
+    },
+    {
+      "id": "EpisodeKamarAnakWow",
+      "label": "EpisodeKamarAnakWow — episode kamar anak (wow)",
+      "description": "Komposisi generik episode kamar anak malam, lampu bintang, standar wow."
+    },
+    {
+      "id": "EpisodeDapurWow",
+      "label": "EpisodeDapurWow — episode dapur (wow)",
+      "description": "Komposisi generik episode dapur pagi/sore, meja makan keluarga, standar wow."
     }
   ],
   "qualities": [
