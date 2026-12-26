@@ -61,4 +61,5 @@ jobs:
       - name: Status FAILED bila dispatch gagal
         if: failure() && steps.d.outcome == 'failure'
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh issue comment ${{ github.event.issue.number }} --body "FAILED: dispatch gagal, cek DISPATCH_TOKEN dan log Actions."
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "FAILED: dispatch gagal, cek DISPATCH_TOKEN dan log Actions."
